@@ -13,7 +13,7 @@ test('reader keeps navigation rooted and restores Forward, focus, and scroll', a
   await first.click();
   await expect(page.locator('.blog-reader')).not.toHaveAttribute('aria-busy', 'true');
   await expect(page.locator('.blog-reader h2').first()).toBeFocused();
-  const links = await page.locator('.blog-reader a, .status-bar a').evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).href));
+  const links = await page.locator('.blog-reader a, .navigation a').evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).href));
   for (const url of new Set(links)) expect((await request.get(url)).status(), url).toBe(200);
   const articleUrl = page.url();
   await page.goBack();
@@ -28,7 +28,7 @@ test('reader keeps navigation rooted and restores Forward, focus, and scroll', a
   await first.click();
   await page.reload();
   await expect(page.locator('body')).toHaveClass('page-article');
-  await expect(page.locator('.status-bar [aria-current="page"]')).toHaveText('2:blog');
+  await expect(page.locator('.navigation [aria-current="page"]')).toHaveText('Insights');
 });
 
 test('reader does not fetch bodies initially and preserves a fallback on failure', async ({ page }) => {

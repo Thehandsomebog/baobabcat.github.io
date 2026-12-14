@@ -49,13 +49,13 @@ test.describe('Automated accessibility', () => {
     await page.getByRole('button', { name: 'Change analytics privacy choice' }).click();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.getByRole('button', { name: 'Not now' }).click();
-    await page.getByRole('button', { name: '[Send message]' }).click();
+    await page.getByRole('button', { name: 'Send message' }).click();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.locator('#name').fill('Test User');
     await page.locator('#email').fill('test@example.com');
     await page.locator('#message').fill('Mocked accessibility check');
     await page.route('https://api.web3forms.com/submit', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }));
-    await page.getByRole('button', { name: '[Send message]' }).click();
+    await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.locator('#form-success')).toHaveClass(/is-visible/);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });

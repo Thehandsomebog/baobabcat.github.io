@@ -218,7 +218,7 @@ function renderProofCard(entry, representative = false) {
                     </dl>`;
     const testimonial = !representative && entry.testimonial ? `
                     <blockquote><p>“${escapeHtml(entry.testimonial.quote)}”</p><cite>${escapeHtml(entry.testimonial.attribution)}, ${escapeHtml(entry.testimonial.role)}</cite></blockquote>` : "";
-    return `            <article class="proof-card">
+    return `            <article class="proof-card" id="${escapeHtml(entry.slug)}">
                 <div class="kicker">${escapeHtml(entry.category)}</div>
                 <h2>${escapeHtml(heading)}</h2>
                 <div class="proof-card__story">
@@ -240,7 +240,7 @@ ${representativePatterns.map((entry) => renderProofCard(entry, true)).join("\n")
 
 function renderHomeProof(approvedProof) {
     const source = approvedProof.length ? approvedProof.slice(0, 3) : representativePatterns;
-    return source.map((entry) => `            <a href="case-studies.html" class="outcome-strip__item">
+    return source.map((entry) => `            <a href="/case-studies.html#${escapeHtml(entry.slug)}" class="outcome-strip__item">
                 <span>${escapeHtml(entry.category)}</span>
                 <strong>${escapeHtml(approvedProof.length ? entry.outcome : entry.title)}</strong>
             </a>`).join("\n");
@@ -304,8 +304,9 @@ function articlePage(post) {
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="page-article">
+    ${siteHeader()}
     <main class="site-wrap article-layout">
-        <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog.html">Blog</a><span aria-hidden="true">/</span><span>${escapeHtml(post.category)}</span></nav>
+        <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog.html">Insights</a><span aria-hidden="true">/</span><span>${escapeHtml(post.category)}</span></nav>
         <article class="article-document">
             <header class="article-header">
                 <div class="eyebrow">${escapeHtml(post.category)}</div>
@@ -323,32 +324,36 @@ ${indentBlock(articleBody, "                ")}
             </div>
         </article>
         <aside class="pane article-cta">
-            <div class="pane__label">~/next-step</div>
             <div class="pane__body cta-strip">
                 <div><div class="section-title">Apply this to a real workflow</div><p class="section-copy">Bring the queue, handoff, or operating problem that needs to change.</p></div>
-                <a class="btn-terminal btn-terminal--primary" href="/contact.html">[Contact BaobabCat]</a>
+                <a class="btn-terminal btn-terminal--primary" href="/contact.html">Contact BaobabCat</a>
             </div>
         </aside>
     </main>
-    ${statusBar("/")}
     <script src="/terminal.js"></script>
 </body>
 </html>
 `;
 }
 
-function statusBar(prefix = "") {
-    return `<nav class="status-bar" aria-label="Primary">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="${prefix}index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="${prefix}services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="${prefix}blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="${prefix}case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="${prefix}contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>`;
+function siteHeader() {
+    return `<header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
+            </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>`;
+}
+
+function updateHeader(html) {
+    return html.replace(/<header class="site-header">[\s\S]*?<\/header>/, siteHeader());
 }
 
 function wrapText(title, maxChars = 34) {
@@ -483,13 +488,13 @@ async function main() {
             ? html.replace(/<!-- GENERATED_SERVICE_META_START -->[\s\S]*?<!-- GENERATED_SERVICE_META_END -->/, metadata)
             : html.replace("</head>", `    ${metadata}\n</head>`);
         // Existing service-relative links resolve against their actual document path.
-        html = normalizeDocumentUrls(html, canonical);
+        html = normalizeDocumentUrls(updateHeader(html), canonical);
         writeIfChanged(filePath, html);
         await generateSocialImage(path.join(socialDir, `service-${slug}.jpg`), title.replace(/ &amp; /g, " & ").replace(/ \| BaobabCat$/, ""), "Services");
     }
     for (const file of ["index.html", "blog.html", "case-studies.html", "contact.html", "services.html", "privacy.html", "manifesto.html", "404.html"]) {
         const filePath = path.join(repoRoot, file);
-        writeIfChanged(filePath, normalizeDocumentUrls(fs.readFileSync(filePath, "utf8"), `${siteUrl}/${file}`));
+        writeIfChanged(filePath, normalizeDocumentUrls(updateHeader(fs.readFileSync(filePath, "utf8")), `${siteUrl}/${file}`));
     }
     writeIfChanged(sitemapPath, renderSitemap(publishedPosts));
     const orderedManifest = Object.fromEntries(Object.entries(nextSocialManifest).sort(([left], [right]) => left.localeCompare(right, "en")));
@@ -505,7 +510,7 @@ function normalizeDocumentUrls(html, baseUrl) {
     });
 }
 
-module.exports = { getPublishedPosts, getApprovedProof, getArchivePresentation, getSeoTitle, getSeoDescription, renderSitemap, articlePage, normalizeDocumentUrls, socialInputHash };
+module.exports = { siteHeader, getPublishedPosts, getApprovedProof, getArchivePresentation, getSeoTitle, getSeoDescription, renderSitemap, articlePage, normalizeDocumentUrls, socialInputHash };
 
 if (require.main === module) {
     main().catch((error) => {

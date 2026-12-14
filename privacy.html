@@ -14,6 +14,19 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="page-privacy">
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
+            </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>
     <main class="site-wrap legal-layout">
         <section class="page-intro">
             <div class="eyebrow">legal</div>
@@ -22,7 +35,6 @@
         </section>
 
         <section class="legal-section legal-copy">
-            <div class="cmd">$ cat privacy-policy.txt</div>
             <h2>What we collect</h2>
             <p>BaobabCat may collect the information you submit through the contact form, including your name, email address, phone number, and message content.</p>
             <h2>How we use it</h2>
@@ -30,7 +42,7 @@
             <h2>Site analytics</h2>
             <p>This site uses Google Analytics 4 with Consent Mode to understand page visits and interactions such as service selections, article opens, and completed contact requests. Analytics storage, advertising storage, ad user data, and ad personalization are denied by default. The Google tag may send limited cookieless measurements while consent is denied; full analytics activates only after you opt in.</p>
             <p>BaobabCat does not send contact-form values, message text, phone numbers, email addresses, or raw blog searches to analytics. Your analytics choice is stored in your browser so the site can remember it. Google may process permitted analytics data according to its own terms and retention controls.</p>
-            <p><button type="button" class="btn-terminal" data-analytics-settings>[Change analytics preference]</button></p>
+            <p><button type="button" class="btn-terminal" data-analytics-settings>Change analytics preference</button></p>
             <h2>SMS consent</h2>
             <p>If you opt into SMS communication, message frequency varies. Message and data rates may apply. You can reply <code>STOP</code> to opt out and <code>HELP</code> for support.</p>
             <h2>Mobile data sharing</h2>
@@ -40,17 +52,6 @@
         </section>
     </main>
 
-    <nav class="status-bar">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="/index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="/services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="/blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="/case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="/contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>
 
     <script src="/terminal.js"></script>
 </body>

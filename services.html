@@ -14,16 +14,28 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="page-services">
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
+            </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>
     <main class="site-wrap page-shell">
         <section class="page-intro">
-            <div class="eyebrow">services</div>
+            <div class="eyebrow">What we do</div>
             <h1>Services</h1>
-            <p>BaobabCat helps teams plan, build, deploy, and support AI systems that solve real operational problems. OpenClaw is one service in that mix, not the whole offer.</p>
+            <p>We help you choose where AI can save time, build it into the tools you already use, and train your team to take over.</p>
         </section>
 
         <section class="service-hub-grid">
             <article class="service-card">
-                <div class="service-card__path">~/services/ai-strategy</div>
                 <h2><a href="/services/ai-strategy.html">AI Strategy &amp; Readiness</a></h2>
                 <p class="service-card__summary">For leaders who need the roadmap before they need the tooling.</p>
                 <ul class="service-card__bullets">
@@ -33,7 +45,6 @@
                 </ul>
             </article>
             <article class="service-card">
-                <div class="service-card__path">~/services/ai-automation</div>
                 <h2><a href="/services/ai-automation.html">AI Workflow Automation</a></h2>
                 <p class="service-card__summary">For teams losing time to repeat work, handoffs, and inbox-driven operations.</p>
                 <ul class="service-card__bullets">
@@ -43,7 +54,6 @@
                 </ul>
             </article>
             <article class="service-card">
-                <div class="service-card__path">~/services/openclaw</div>
                 <h2><a href="/services/openclaw.html">OpenClaw Deployment</a></h2>
                 <p class="service-card__summary">For companies that need a multi-channel assistant with clear human escalation and business rules.</p>
                 <ul class="service-card__bullets">
@@ -53,7 +63,6 @@
                 </ul>
             </article>
             <article class="service-card">
-                <div class="service-card__path">~/services/custom-ai</div>
                 <h2><a href="/services/custom-ai.html">Custom AI Solutions</a></h2>
                 <p class="service-card__summary">For teams whose workflow does not fit off-the-shelf products cleanly.</p>
                 <ul class="service-card__bullets">
@@ -63,7 +72,6 @@
                 </ul>
             </article>
             <article class="service-card">
-                <div class="service-card__path">~/services/ai-training</div>
                 <h2><a href="/services/ai-training.html">AI Training &amp; Enablement</a></h2>
                 <p class="service-card__summary">For organizations that need adoption, governance, and confident usage after rollout.</p>
                 <ul class="service-card__bullets">
@@ -73,7 +81,6 @@
                 </ul>
             </article>
             <article class="service-card">
-                <div class="service-card__path">~/services/ai-analytics</div>
                 <h2><a href="/services/ai-analytics.html">AI Data &amp; Analytics</a></h2>
                 <p class="service-card__summary">For teams that need dashboards, forecasts, and insight layers tied to decisions.</p>
                 <ul class="service-card__bullets">
@@ -98,17 +105,6 @@
         </section>
     </main>
 
-    <nav class="status-bar">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="/index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="/services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="/blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="/case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="/contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>
 
     <script src="/terminal.js"></script>
 </body>

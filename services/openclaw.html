@@ -25,10 +25,23 @@
     <!-- GENERATED_SERVICE_META_END -->
 </head>
 <body class="page-service-detail">
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
+            </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>
     <main class="site-wrap service-detail-layout">
         <section class="service-detail-hero">
             <article class="service-offer">
-                <div class="cmd">$ open ~/services/openclaw</div>
+                <a class="back" href="/services.html">← All services</a>
                 <h1>OpenClaw Deployment</h1>
                 <p>Deploy OpenClaw when a business needs a multi-channel assistant with business rules, knowledge grounding, and reliable human escalation.</p>
             </article>
@@ -78,20 +91,9 @@
                 <h2>Thinking about OpenClaw specifically?</h2>
                 <p>Read the <a href="/blog/openclaw-fit/">OpenClaw fit guidance</a>, review the broader services page, or get in touch through <a href="/contact.html">contact</a>.</p>
             </div>
-            <a href="/contact.html" class="btn-terminal btn-terminal--primary">[Contact]</a>
+            <a href="/contact.html" class="btn-terminal btn-terminal--primary">Contact</a>
         </section>
     </main>
-    <nav class="status-bar">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="/index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="/services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="/blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="/case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="/contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>
     <script src="/terminal.js"></script>
 </body>
 </html>

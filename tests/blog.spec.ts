@@ -15,8 +15,8 @@ test.describe('Blog Page', () => {
     await page.goto('/blog.html');
   });
 
-  test('has the blog tab active', async ({ page }) => {
-    await expect(page.locator('.status-bar__tab.active')).toContainText('2:blog');
+  test('marks Insights as active', async ({ page }) => {
+    await expect(page.locator('.navigation [aria-current="page"]')).toContainText('Insights');
   });
 
   test('shows blog entries', async ({ page }) => {
@@ -87,7 +87,7 @@ test.describe('Blog Page', () => {
   });
 
   test('loads more articles without hiding the initial archive', async ({ page }) => {
-    await page.getByRole('button', { name: '[Show more articles]' }).click();
+    await page.getByRole('button', { name: 'Show more articles' }).click();
     await expect(page.locator('.blog-entry:visible')).toHaveCount(24);
   });
 });

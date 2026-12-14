@@ -28,203 +28,100 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="page-home">
-    <main class="home-screen">
-        <section class="home-hero">
-            <div class="home-hero__content">
-                <div class="home-screen__label">
-                    <span>~/baobabcat/home</span>
-                    <span>home</span>
-                </div>
-                <div class="home-hero__inner">
-                    <div class="eyebrow">deploy ai. stay human.</div>
-                    <h1 class="home-hero__prompt">
-                        <span class="prompt-symbol" aria-hidden="true">$</span>
-                        <span id="typed-output" class="typed-text">
-                            <span class="typed-text__deploy">Deploy AI.</span>
-                            <span class="typed-text__human">Stay human.</span>
-                        </span>
-                        <span class="cursor" aria-hidden="true">█</span>
-                    </h1>
-                    <p id="subtitle-text" class="home-hero__subtitle">Practical AI systems for companies that want measurable business outcomes, not demos.</p>
-                    <div class="home-hero__actions">
-                        <a href="/contact.html" class="btn-terminal btn-terminal--primary">[Start with your workflow]</a>
-                        <a href="/services.html" class="btn-terminal">[Explore services]</a>
-                    </div>
-                    <button type="button" class="home-hero__scroll-cue" data-continue="#home-content">See how the work runs <span aria-hidden="true">↓</span></button>
-                    <dl class="home-hero__defaults" aria-label="Engagement defaults">
-                        <div>
-                            <dt>start</dt>
-                            <dd>one workflow</dd>
-                        </div>
-                        <div>
-                            <dt>build</dt>
-                            <dd>smallest useful system</dd>
-                        </div>
-                        <div>
-                            <dt>handoff</dt>
-                            <dd>trained team + clear escalation</dd>
-                        </div>
-                    </dl>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
+            </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" aria-labelledby="headline">
+            <img class="landscape" src="/baobab.webp" alt="" width="1881" height="836" fetchpriority="high">
+            <div class="wrap">
+                <div class="eyebrow">AI consulting &amp; implementation</div>
+                <h1 id="headline">Deploy AI.<br><em>Stay human.</em></h1>
+                <p>We build AI tools that take repetitive work off your team’s plate, so they can focus on the people they serve.</p>
+                <div class="actions">
+                    <a class="btn-terminal btn-terminal--primary" href="/contact.html">Start a conversation <i class="arrow" aria-hidden="true"></i></a>
+                    <a class="btn-terminal" href="#services">Explore services <i class="arrow down" aria-hidden="true"></i></a>
                 </div>
             </div>
-            <aside class="home-hero__stats">
-                <div class="home-screen__label">
-                    <span>~/session/status</span>
-                    <span>snapshot</span>
-                </div>
-                <div class="home-hero__stats-inner">
-                    <div class="hero-ascii-wrap" aria-hidden="true">
-                        <div class="hero-ascii-wrap__label">baobabcat mark</div>
-                        <pre class="hero-ascii-logo">
-              _ .-=-. .-=-. .-=-. .-=._
-          .-~`  (     |     |     )   `~-.
-        .'       `-._ |_____| _.-'        '.
-       /               \___/               \
-      ;                                     ;
-       \                                   /
-        `-._                           _.-'
-            ``--..____ ____..--''
-                   ||   ||
-                   ||   ||
-              /\_/\||   ||
-             ( o.o )|   ||
-              &gt; ^ &lt; |___||
-                        </pre>
-                    </div>
-                    <div class="home-hero__stats-panel">
-                        <div class="cmd">$ baobabcat status</div>
-                        <div id="stats-output" class="stats-lines"></div>
-                    </div>
-                </div>
-            </aside>
         </section>
 
-        <section class="outcome-strip" aria-labelledby="outcome-strip-title">
-            <div class="outcome-strip__heading">
-                <div class="eyebrow">operational outcomes</div>
-                <h2 id="outcome-strip-title">Work measured where the workflow changes</h2>
+        <section class="wrap band" id="services">
+            <div class="section-head">
+                <h2>Our services</h2>
+                <a class="more" href="/services.html">View all services <i class="arrow" aria-hidden="true"></i></a>
             </div>
-            <!-- GENERATED_HOME_PROOF_START -->
-            <a href="/case-studies.html" class="outcome-strip__item">
+            <div class="offer-grid">
+                <article>
+                    <svg viewBox="0 0 56 56" aria-hidden="true">
+                        <circle cx="26" cy="30" r="21"/><circle cx="26" cy="30" r="13"/>
+                        <path d="M26 30 46 10m-5 5V7l6-5v8h7l-6 5z"/><circle class="sun" cx="26" cy="30" r="5"/>
+                    </svg>
+                    <h3><a href="/services/ai-strategy.html">AI strategy</a></h3>
+                    <p>Find the tasks worth automating. Agree on what success looks like before you invest in a tool.</p>
+                </article>
+                <article>
+                    <svg viewBox="0 0 56 56" aria-hidden="true">
+                        <rect x="4" y="5" width="15" height="15" rx="4"/><rect x="37" y="36" width="15" height="15" rx="4"/>
+                        <path d="M19 12h17a8 8 0 0 1 8 8v6m-6-6 6 6 6-6M37 44H20a8 8 0 0 1-8-8v-6m6 6-6-6-6 6"/>
+                        <circle class="sun" cx="28" cy="28" r="5"/>
+                    </svg>
+                    <h3><a href="/services/ai-automation.html">Workflow automation</a></h3>
+                    <p>Route support requests, extract details from documents, and send follow-ups with clear rules for human review.</p>
+                </article>
+                <article>
+                    <svg viewBox="0 0 56 56" aria-hidden="true">
+                        <path d="m28 4 24 12-24 12L4 16zM4 28l24 12 24-12M4 40l24 12 24-12"/>
+                        <circle class="sun" cx="28" cy="16" r="5"/>
+                    </svg>
+                    <h3><a href="/services/custom-ai.html">Custom AI systems</a></h3>
+                    <p>Give your team an assistant that can search internal guides, draft replies, and point to its sources.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cases">
+            <div class="wrap band">
+                <div>
+                    <div class="eyebrow">Case studies</div>
+                    <h2>AI in <em>practice.</em></h2>
+                    <p>Explore three examples of how AI can fit into everyday work, from a customer’s first message to a manager’s weekly report.</p>
+                </div>
+                <div class="outcomes">
+                    <!-- GENERATED_HOME_PROOF_START -->
+            <a href="/case-studies.html#support-operations" class="outcome-strip__item">
                 <span>support operations</span>
                 <strong>AI-assisted support triage and escalation</strong>
             </a>
-            <a href="/case-studies.html" class="outcome-strip__item">
+            <a href="/case-studies.html#service-operations" class="outcome-strip__item">
                 <span>service operations</span>
                 <strong>Appointment and follow-up automation</strong>
             </a>
-            <a href="/case-studies.html" class="outcome-strip__item">
+            <a href="/case-studies.html#operational-analytics" class="outcome-strip__item">
                 <span>operational analytics</span>
                 <strong>Reporting and decision support</strong>
             </a>
 <!-- GENERATED_HOME_PROOF_END -->
+                </div>
+            </div>
         </section>
 
-        <div id="home-content" class="home-content">
-            <section class="screen-band">
-                <div class="screen-band__inner">
-                    <div class="home-copy-block">
-                        <div class="home-screen__label">
-                            <span>~/value-proposition</span>
-                            <span>what we do</span>
-                        </div>
-                        <div class="home-copy-block__body">
-                            <div class="section-title">AI work that lands in operations</div>
-                            <p class="section-copy">BaobabCat works with teams that want less AI theater and more functioning systems. We map where AI belongs, build the workflow, train the humans around it, and leave the business with something that can keep running.</p>
-                        </div>
-                    </div>
-
-                    <div class="terminal-note">
-                        <div class="cmd">$ cat operating-principles.txt</div>
-                        <p>Focus on operator pain, not abstract AI ambition. Keep the human handoff visible. Ship the smallest useful system first. Train the team that has to trust it.</p>
-                    </div>
-
-                    <div class="home-sequence">
-                        <div class="home-screen__label">
-                            <span>~/engagement-model</span>
-                            <span>how engagements run</span>
-                        </div>
-                        <ul class="terminal-list">
-                            <li>Find the workflow that should change first.</li>
-                            <li>Define business outcomes before tooling.</li>
-                            <li>Build the smallest useful system.</li>
-                            <li>Train the team that has to live with it.</li>
-                            <li>Iterate from actual usage, not promises.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="screen-band">
-                <div class="screen-band__inner">
-                    <div class="home-screen__label">
-                        <span>~/services</span>
-                        <a href="/services.html">view services</a>
-                    </div>
-                    <div class="home-feature-layout">
-                        <div class="home-feature-rail">
-                            <div class="screen-band__intro">
-                                <div class="section-title">Services built for operational work</div>
-                                <p class="section-copy">BaobabCat helps teams choose the right AI work, build it into the real workflow, and support the people who have to use it every day.</p>
-                            </div>
-                            <div class="terminal-note">
-                                <div class="cmd">$ ls services/</div>
-                                <p>Strategy, automation, custom systems, training, analytics, and OpenClaw for teams that need practical deployment support.</p>
-                            </div>
-                            <article class="case-preview-card compact-proof">
-                                <div class="case-preview-card__meta">case studies</div>
-                                <h3><a href="/case-studies.html">See examples of the work</a></h3>
-                                <p>Review example engagements across support, service operations, and analytics to see how BaobabCat approaches execution.</p>
-                            </article>
-                        </div>
-                        <div class="service-preview-grid">
-                            <article class="service-preview-card">
-                                <div class="service-preview-card__meta">AI strategy</div>
-                                <h3><a href="/services/ai-strategy.html">AI Strategy &amp; Readiness</a></h3>
-                                <p>Prioritize use cases, identify constraints, and set a roadmap the team can execute.</p>
-                            </article>
-                            <article class="service-preview-card">
-                                <div class="service-preview-card__meta">automation</div>
-                                <h3><a href="/services/ai-automation.html">AI Workflow Automation</a></h3>
-                                <p>Reduce repetitive work across support, intake, handoffs, and internal operations.</p>
-                            </article>
-                            <article class="service-preview-card">
-                                <div class="service-preview-card__meta">platform</div>
-                                <h3><a href="/services/openclaw.html">OpenClaw Deployment</a></h3>
-                                <p>Deploy OpenClaw as one service option when a multi-channel assistant actually fits the business.</p>
-                            </article>
-                            <article class="service-preview-card">
-                                <div class="service-preview-card__meta">build</div>
-                                <h3><a href="/services/custom-ai.html">Custom AI Solutions</a></h3>
-                                <p>Design internal copilots, document systems, and bespoke workflow tools around real constraints.</p>
-                            </article>
-                            <article class="service-preview-card">
-                                <div class="service-preview-card__meta">enablement</div>
-                                <h3><a href="/services/ai-training.html">AI Training &amp; Enablement</a></h3>
-                                <p>Help leaders and teams adopt tools with policy, process, and confidence.</p>
-                            </article>
-                            <article class="service-preview-card">
-                                <div class="service-preview-card__meta">analytics</div>
-                                <h3><a href="/services/ai-analytics.html">AI Data &amp; Analytics</a></h3>
-                                <p>Turn operational data into forecasts, reporting, and decision support your team can trust.</p>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="screen-band">
-                <div class="screen-band__inner">
-                    <div class="home-screen__label">
-                        <span>~/blog/recent</span>
-                        <a href="/blog.html">read all posts</a>
-                    </div>
-                    <div class="screen-band__intro">
-                        <div class="section-title">Recent blog posts</div>
-                        <p class="section-copy">Practical writing on AI operations, implementation, deployment choices, and where tools like OpenClaw actually fit.</p>
-                    </div>
-                    <div class="post-preview-list">
-                        <!-- GENERATED_HOME_POSTS_START -->
+        <section class="wrap band">
+            <div class="section-head">
+                <h2>Featured insights</h2>
+                <a class="more" href="/blog.html">All articles <i class="arrow" aria-hidden="true"></i></a>
+            </div>
+            <div class="post-preview-list">
+                <!-- GENERATED_HOME_POSTS_START -->
                         <article class="post-preview">
                             <div class="post-preview__meta">practical AI tips</div>
                             <h3><a href="/blog/why-ai-pilots-stall/">Why AI pilots stall after the demo</a></h3>
@@ -241,53 +138,16 @@
                             <p>A representative workflow for queue design, triage, and human escalation—not a verified client result.</p>
                         </article>
 <!-- GENERATED_HOME_POSTS_END -->
-                    </div>
-                </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="screen-band screen-band--cta">
-                <div class="screen-band__inner cta-strip">
-                    <div>
-                        <div class="section-title">Need help turning AI into working systems?</div>
-                        <p class="section-copy">Reach out with the workflow, queue, or handoff that needs attention. If you already know the problem, say it directly. If not, describe where the team is getting stuck.</p>
-                    </div>
-                    <div class="cta-strip__actions">
-                        <a href="/contact.html" class="btn-terminal btn-terminal--primary">[Contact]</a>
-                        <a href="/services.html" class="btn-terminal">[Review services first]</a>
-                    </div>
-                </div>
-            </section>
-
-            <footer class="screen-band screen-band--footer">
-                <div class="screen-band__inner">
-                    <div class="home-screen__label">
-                        <span>~/footer</span>
-                        <span>more</span>
-                    </div>
-                    <div class="footer-links">
-                        <a href="/manifesto.html">Manifesto</a>
-                        <a href="/privacy.html">Privacy</a>
-                        <a href="/case-studies.html">Case Studies</a>
-                        <a href="/blog.html">Blog</a>
-                        <a href="/contact.html">Contact</a>
-                    </div>
-                </div>
-            </footer>
-        </div>
+        <section class="closing">
+            <div class="wrap band">
+                <h2>What slows <em>your team</em> down?</h2>
+                <a href="/contact.html" class="btn-terminal btn-terminal--primary">Start a conversation <i class="arrow" aria-hidden="true"></i></a>
+            </div>
+        </section>
     </main>
-
-    <nav class="status-bar">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="/index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="/services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="/blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="/case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="/contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>
-
     <script src="/terminal.js"></script>
 </body>
 </html>

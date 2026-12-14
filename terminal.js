@@ -92,83 +92,38 @@
     load();
 })();
 
-function animateStats() {
-    const container = document.getElementById("stats-output");
-    if (!container) {
-        return;
-    }
-
-    const stats = [
-        { key: "services             ", value: ": strategy, automation, training" },
-        { key: "industries           ", value: ": support, service, ops teams" },
-        { key: "delivery             ", value: ": working systems over slide decks" },
-        { key: "focus                ", value: ": support, workflows, analytics" },
-        { status: "status: available for new client work" }
-    ];
-
-    stats.forEach((stat) => {
-        const line = document.createElement("div");
-        line.className = "stat-line";
-
-        if (stat.status) {
-            line.className += " stat-status";
-            line.textContent = stat.status;
-        } else {
-            const key = document.createElement("span");
-            key.className = "stat-key";
-            key.textContent = stat.key;
-
-            const value = document.createElement("span");
-            value.className = "stat-value";
-            value.textContent = stat.value;
-
-            line.appendChild(key);
-            line.appendChild(value);
-        }
-
-        container.appendChild(line);
-    });
-
-    requestAnimationFrame(() => {
-        container.querySelectorAll(".stat-line").forEach((line) => line.classList.add("visible"));
+function setActiveTab() {
+    const route = location.pathname.replace(/(?:index)?\.html$/, "").split("/")[1];
+    document.querySelectorAll(".navigation a").forEach((link) => {
+        const section = link.pathname.replace(/\.html$/, "").split("/")[1];
+        if (section === route) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
     });
 }
 
-function setActiveTab() {
-    const path = window.location.pathname.replace(/^\//, "");
-    const page = path || "index.html";
-    const currentRoute = page.replace(/(?:index)?\.html$/, "").replace(/\/$/, "") || "index";
-
-    document.querySelectorAll(".status-bar").forEach((navigation) => {
-        if (!navigation.hasAttribute("aria-label")) {
-            navigation.setAttribute("aria-label", "Primary");
+function initMenu() {
+    const nav = document.querySelector(".navigation");
+    if (!nav) return;
+    const toggle = nav.querySelector(".menu-toggle");
+    const mobile = window.matchMedia("(max-width: 800px)");
+    function show(open) {
+        toggle.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("expanded", open);
+    }
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => show(!nav.classList.contains("expanded")));
+    mobile.addEventListener("change", () => show(false));
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("expanded")) {
+            show(false);
+            toggle.focus();
         }
     });
-
-    document.querySelectorAll(".status-bar__tab").forEach((tab) => {
-        tab.classList.remove("active");
-        const link = tab.querySelector("a");
-        if (!link) {
-            return;
-        }
-        link.removeAttribute("aria-current");
-
-        const href = link.getAttribute("href");
-        if (!href) {
-            return;
-        }
-
-        const normalizedHref = new URL(href, window.location.href).pathname.replace(/^\//, "");
-        const normalizedRoute = normalizedHref.replace(/(?:index)?\.html$/, "").replace(/\/$/, "") || "index";
-        const serviceDetail = page.startsWith("services/");
-        const articleDetail = page.startsWith("blog/");
-        const active = normalizedRoute === currentRoute
-            || (serviceDetail && normalizedHref === "services.html")
-            || (articleDetail && normalizedHref === "blog.html");
-        if (active) {
-            tab.classList.add("active");
-            link.setAttribute("aria-current", "page");
-        }
+    document.addEventListener("click", (event) => {
+        if (!nav.contains(event.target) || event.target.closest("a")) show(false);
+    });
+    nav.addEventListener("focusout", (event) => {
+        if (!nav.contains(event.relatedTarget)) show(false);
     });
 }
 
@@ -270,7 +225,7 @@ function initBlog() {
         readerContent.scrollTop = 0;
         reader.setAttribute("aria-busy", "true");
         if (readerLabel) {
-            readerLabel.textContent = `~/blog/${postId}.md`;
+            readerLabel.textContent = entry.querySelector(".blog-entry__category").textContent;
         }
 
         list.classList.add("split");
@@ -424,29 +379,6 @@ function initBlog() {
     });
 }
 
-function initClock() {
-    const el = document.getElementById("tmux-clock");
-    if (!el) {
-        return;
-    }
-    el.textContent = "available for new work";
-}
-
-function initContinue() {
-    const button = document.querySelector("[data-continue]");
-    if (!button) {
-        return;
-    }
-
-    button.addEventListener("click", () => {
-        const target = document.querySelector(button.getAttribute("data-continue"));
-        if (target) {
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        }
-    });
-}
-
 function initSuccessState() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("submitted") !== "true") {
@@ -474,15 +406,20 @@ function initConsentUi() {
         <button type="button" class="btn-terminal" data-consent="denied">Not now</button>
         <a href="/privacy.html">Details</a></div>`;
 
-    const settings = document.createElement("footer");
+    const settings = document.createElement("div");
     settings.className = "privacy-settings";
     settings.innerHTML = `<a href="/privacy.html">Privacy</a><span aria-hidden="true">·</span><button type="button" data-analytics-settings aria-label="Change analytics privacy choice">Privacy settings</button>`;
 
-    const main = document.querySelector("main");
-    if (main) {
-        main.appendChild(settings);
-    }
-    document.body.appendChild(banner);
+    const footer = document.createElement("footer");
+    footer.className = "site-footer wrap";
+    footer.innerHTML = `<div class="footer-main">
+        <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">BaobabCat</a>
+        <div class="footer-links"><a href="/services.html">Services</a><a href="/case-studies.html">Case studies</a>
+        <a href="/blog.html">Insights</a><a href="/manifesto.html">About</a><a href="/contact.html">Contact</a></div>
+    </div>`;
+    settings.insertAdjacentHTML("afterbegin", `<span>© ${new Date().getFullYear()} BaobabCat LLC</span>`);
+    footer.append(settings, banner);
+    document.body.appendChild(footer);
 
     let returnFocus = null;
 
@@ -500,7 +437,7 @@ function initConsentUi() {
         if (returnFocus?.isConnected) {
             returnFocus.focus({ preventScroll: true });
         } else {
-            document.querySelector("main a, main button, main input, main textarea")?.focus({ preventScroll: true });
+            settings.querySelector("button").focus({ preventScroll: true });
         }
         returnFocus = null;
     });
@@ -509,7 +446,7 @@ function initConsentUi() {
         returnFocus = trigger || null;
         banner.classList.add("is-visible");
         banner.setAttribute("aria-hidden", "false");
-        banner.querySelector("button")?.focus({ preventScroll: true });
+        banner.querySelector("button")?.focus();
     }
 
     document.querySelectorAll("[data-analytics-settings]").forEach((button) => {
@@ -596,7 +533,7 @@ function initContactForm() {
         submitting = true;
         button.disabled = true;
         form.setAttribute("aria-busy", "true");
-        label.textContent = "[Sending…]";
+        label.textContent = "Sending…";
         status.textContent = "Sending your message…";
         banner?.classList.remove("is-visible");
         const controller = new AbortController();
@@ -629,7 +566,7 @@ function initContactForm() {
             submitting = false;
             button.disabled = false;
             form.removeAttribute("aria-busy");
-            label.textContent = "[Send message]";
+            label.textContent = "Send message";
         }
     });
 }
@@ -638,14 +575,9 @@ document.addEventListener("DOMContentLoaded", () => {
     initConsentUi();
     initAnalyticsEvents();
     setActiveTab();
-    initClock();
-    initContinue();
+    initMenu();
     initSuccessState();
     initContactForm();
-
-    if (document.body.classList.contains("page-home")) {
-        animateStats();
-    }
 
     if (document.body.classList.contains("page-blog")) {
         initBlog();

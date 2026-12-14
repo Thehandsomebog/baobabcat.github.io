@@ -14,27 +14,34 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="page-manifesto">
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
+            </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>
     <main class="site-wrap page-shell">
         <section class="pane">
-            <div class="pane__label">
-                <span>~/manifesto</span>
-                <span>principles</span>
-            </div>
             <div class="pane__body page-copy">
-                <div class="cmd">$ cat MANIFESTO.md</div>
+                <div class="eyebrow">About BaobabCat</div>
                 <h1 class="section-title">Deploy AI. Stay human.</h1>
-                <p>BaobabCat is not trying to replace the human layer in a business. The work is to remove drag, speed up decision support, and automate the parts of a workflow that do not deserve senior human attention.</p>
-                <p>That means strategy is only useful if it leads to implementation. Implementation is only useful if the team can adopt it. Adoption only sticks when the operating reality is respected.</p>
-                <div class="terminal-rule">────────────────────────────────────────────────────────</div>
-                <h2 class="section-title">Operating assumptions</h2>
+                <p>BaobabCat is an AI consulting company for operations and support teams. We help people spend less time moving information between systems and more time solving problems for customers.</p>
+                <p>We start by watching how your team handles one task. We look at the routine cases, the exceptions, and the decisions that need a person. Then we build a small working system and train your team to run it.</p>
+                <h2 class="section-title">How we work</h2>
                 <ul class="terminal-list">
                     <li>Most AI failures are workflow failures, not model failures.</li>
                     <li>Business outcomes matter more than feature novelty.</li>
                     <li>Human escalation, review, and ownership are product features.</li>
                     <li>The smallest useful deployment is usually the right first deployment.</li>
                 </ul>
-                <div class="terminal-rule">────────────────────────────────────────────────────────</div>
-                <h2 class="section-title">Preferred stack</h2>
+                <h2 class="section-title">Tools we use</h2>
                 <ul class="terminal-list">
                     <li>LLMs where they help reasoning, drafting, or classification.</li>
                     <li>Workflow systems where reliability matters more than spectacle.</li>
@@ -46,17 +53,6 @@
         </section>
     </main>
 
-    <nav class="status-bar">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="/index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="/services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="/blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="/case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="/contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>
 
     <script src="/terminal.js"></script>
 </body>

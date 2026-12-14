@@ -5,11 +5,37 @@ test.describe('Responsive touch and layout behavior', () => {
     await page.addInitScript(() => localStorage.setItem('baobabcat_analytics_consent', 'denied'));
   });
 
-  test('bottom navigation remains usable and touch-sized', async ({ page }) => {
+  test('navigation is touch-sized and the compact menu closes with Escape', async ({ page }) => {
     await page.goto('/');
-    for (const link of await page.locator('.status-bar__tab a').all()) {
+    const menu = page.getByRole('button', { name: 'Menu' });
+    const compact = (page.viewportSize()?.width ?? 0) <= 800;
+    if (compact) {
+      await expect(page.locator('.site-links')).toBeHidden();
+      await menu.click();
+      await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    }
+    const links = page.locator('.navigation a:visible');
+    await expect(links).toHaveCount(6);
+    for (const link of await links.all()) {
       const box = await link.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(44);
+    }
+    if (compact) {
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeFocused();
+      await expect(page.locator('.site-links')).toBeHidden();
+      await menu.click();
+      await page.locator('.site-links a').first().click();
+      await expect(page.locator('h1')).toHaveText('Services');
+    }
+  });
+
+  test('home artwork and CTAs fit at common widths', async ({ page }) => {
+    await page.goto('/');
+    for (const width of [320, 390, 768, 820, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+      await expect(page.locator('.hero .btn-terminal').first()).toBeInViewport();
     }
   });
 
@@ -38,7 +64,7 @@ test.describe('Responsive touch and layout behavior', () => {
   test('mobile blog prioritizes discovery controls over topic exposition', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'This hierarchy is specific to touch-sized projects.');
     await page.goto('/blog.html');
-    await expect(page.locator('.blog-top .pane').nth(1)).toBeHidden();
+    await expect(page.locator('.blog-top p')).toBeHidden();
     await expect(page.locator('#blog-search')).toBeInViewport();
     await expect(page.locator('.blog-entry').first()).toBeInViewport();
   });

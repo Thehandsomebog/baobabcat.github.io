@@ -14,45 +14,36 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="page-blog">
-    <main class="blog-screen">
-        <section class="screen-band">
-            <div class="screen-band__inner blog-top">
-                <article class="pane">
-                    <div class="pane__label">~/blog</div>
-                    <div class="pane__body page-copy">
-                        <h1 class="section-title">Practical AI for real operations</h1>
-                        <p>Guidance for teams turning AI into reliable operational work.</p>
-                    </div>
-                </article>
-                <article class="pane">
-                    <div class="pane__label">~/topics</div>
-                    <div class="pane__body">
-                        <ul class="terminal-list">
-                            <li>practical AI tips for teams</li>
-                            <li>strategy and opinion for leaders</li>
-                            <li>implementation guidance for deployment work</li>
-                            <li>OpenClaw content where it supports the broader service offer</li>
-                        </ul>
-                    </div>
-                </article>
+    <header class="site-header">
+        <nav class="wrap navigation" aria-label="Primary">
+            <a class="brand" href="/" aria-label="BaobabCat home"><img src="/favicon.svg" width="40" height="40" alt="">BaobabCat</a>
+            <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" hidden>Menu</button>
+            <div class="site-links" id="site-links">
+                <a href="/services.html">Services</a>
+                <a href="/case-studies.html">Case studies</a>
+                <a href="/blog.html">Insights</a>
+                <a href="/manifesto.html">About</a>
             </div>
+            <a class="btn-terminal btn-terminal--primary talk" href="/contact.html">Let’s talk <i class="arrow" aria-hidden="true"></i></a>
+        </nav>
+    </header>
+    <main class="blog-screen">
+        <section class="blog-top">
+            <div class="eyebrow">Insights</div>
+            <h1>AI in everyday work</h1>
+            <p>Practical guides for the people who build, run, and use AI systems.</p>
         </section>
-
-        <section class="screen-band blog-band">
+        <section class="blog-band">
             <div class="blog-band__inner">
-                <div class="pane__label blog-container__label">
-                    <span>~/blog/archive</span>
-                    <span>articles</span>
-                </div>
                 <div class="blog-container">
                     <div class="blog-list">
                 <div class="blog-list__header">
-                    <span>$ find ~/blog</span>
+                    <span>Article archive</span>
                     <span id="blog-result-count" aria-live="polite"></span>
                 </div>
                 <div class="blog-controls" aria-label="Filter articles">
                     <label class="blog-search">
-                        <span>search</span>
+                        <span>Search</span>
                         <input id="blog-search" type="search" placeholder="workflow, support, analytics…" autocomplete="off">
                     </label>
                     <div class="blog-filters" role="group" aria-label="Article topics">
@@ -809,12 +800,12 @@
                 </a>
 <!-- GENERATED_BLOG_ENTRIES_END -->
                 <p class="blog-empty" hidden>No articles match that search.</p>
-                <button type="button" class="btn-terminal blog-load-more" hidden>[Show more articles]</button>
+                <button type="button" class="btn-terminal blog-load-more" hidden>Show more articles</button>
                     </div>
                     <aside id="blog-reader" class="blog-reader" aria-label="Article preview" aria-hidden="true" tabindex="-1" inert>
                         <div class="blog-reader__header">
-                            <span class="blog-reader__label">~/blog/</span>
-                            <button type="button" class="blog-reader__close" aria-label="Close article">[x] close</button>
+                            <span class="blog-reader__label">Article preview</span>
+                            <button type="button" class="blog-reader__close" aria-label="Close article">Close ×</button>
                         </div>
                         <div class="blog-reader__content"></div>
                     </aside>
@@ -831,17 +822,6 @@
 <!-- GENERATED_BLOG_TEMPLATES_END -->
     </main>
 
-    <nav class="status-bar">
-        <span class="status-bar__session">BaobabCat</span>
-        <ul class="status-bar__tabs">
-            <li class="status-bar__tab"><a href="/index.html">0:home</a></li>
-            <li class="status-bar__tab"><a href="/services.html">1:services</a></li>
-            <li class="status-bar__tab"><a href="/blog.html">2:blog</a></li>
-            <li class="status-bar__tab"><a href="/case-studies.html">3:cases</a></li>
-            <li class="status-bar__tab"><a href="/contact.html">4:contact</a></li>
-        </ul>
-        <span id="tmux-clock" class="status-bar__clock"></span>
-    </nav>
 
     <script src="/terminal.js"></script>
 </body>

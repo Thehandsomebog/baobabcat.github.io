@@ -3,13 +3,13 @@ import { test, expect } from '@playwright/test';
 test.describe('Core page existence', () => {
   test('services page exists', async ({ page }) => {
     await page.goto('/services.html');
-    await expect(page.locator('.status-bar__tab.active')).toContainText('1:services');
+    await expect(page.locator('.navigation [aria-current="page"]')).toContainText('Services');
     await expect(page.locator('h1')).toContainText('Services');
   });
 
   test('case studies page exists', async ({ page }) => {
     await page.goto('/case-studies.html');
-    await expect(page.locator('.status-bar__tab.active')).toContainText('3:cases');
+    await expect(page.locator('.navigation [aria-current="page"]')).toContainText('Case studies');
     await expect(page.locator('h1')).toContainText('Case studies');
   });
 
@@ -54,9 +54,9 @@ test.describe('Service hub and detail pages', () => {
   for (const path of detailPages) {
     test(`detail page ${path} renders and keeps services nav active`, async ({ page }) => {
       await page.goto(path);
-      await expect(page.locator('.status-bar__tab.active')).toContainText('1:services');
+      await expect(page.locator('.navigation [aria-current="page"]')).toContainText('Services');
       await expect(page.locator('.service-offer h1')).toBeVisible();
-      await expect(page.getByRole('link', { name: '[Contact]' })).toBeVisible();
+      await expect(page.locator('.service-cta').getByRole('link', { name: 'Contact', exact: true }).last()).toBeVisible();
     });
   }
 });
