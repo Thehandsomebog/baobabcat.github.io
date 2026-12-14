@@ -9,6 +9,7 @@ const rootFiles = [
     "ai-pulse.html",
     "apple-touch-icon.png",
     "baobab.webp",
+    "baobab-mobile.webp",
     "blog.html",
     "case-studies.html",
     "favicon-16x16.png",

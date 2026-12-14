@@ -43,7 +43,10 @@
     </header>
     <main>
         <section class="hero" aria-labelledby="headline">
-            <img class="landscape" src="/baobab.webp" alt="" width="1881" height="836" fetchpriority="high">
+            <picture>
+                <source media="(max-width: 800px)" srcset="/baobab-mobile.webp">
+                <img class="landscape" src="/baobab.webp" alt="" width="1881" height="836" fetchpriority="high">
+            </picture>
             <div class="wrap">
                 <div class="eyebrow">AI consulting &amp; implementation</div>
                 <h1 id="headline">Deploy AI.<br><em>Stay human.</em></h1>

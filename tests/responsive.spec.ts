@@ -32,8 +32,10 @@ test.describe('Responsive touch and layout behavior', () => {
 
   test('home artwork and CTAs fit at common widths', async ({ page }) => {
     await page.goto('/');
+    const art = page.locator('.landscape');
     for (const width of [320, 390, 768, 820, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      await expect(art).toHaveJSProperty('naturalWidth', width <= 800 ? 1080 : 1881);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
       await expect(page.locator('.hero .btn-terminal').first()).toBeInViewport();
     }

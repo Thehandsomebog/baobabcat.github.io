@@ -397,6 +397,10 @@ textarea { resize: vertical; min-height: 145px; }
     .talk { grid-area: 1 / 2; min-height: 46px; padding: 9px 16px; font-size: 15px; gap: 10px; }
     .site-links { grid-area: 2 / 1 / auto / -1; flex-wrap: wrap; gap: 0 22px; }
     .menu-toggle:not([hidden]) + .site-links { display: none; }
+    @media (scripting: enabled) {
+        /* Reserve the same header height while navigation initializes. */
+        .navigation:not(.expanded) .site-links { display: none; }
+    }
     .expanded .menu-toggle + .site-links {
         display: grid;
         justify-content: stretch;
